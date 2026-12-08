@@ -35,11 +35,10 @@ const CONFIG = {
     { src: "photos/img(3).jpeg", caption: "My favorite" }
   ]
 };
-/* ===================================================== */
-
 (function () {
   const $ = (id) => document.getElementById(id);
   const cake = $("cake"), hint = $("hint"), note = $("note"), memories = $("memories");
+  const cat = $("cat"), bubble = $("catBubble");
   const colors = ["#c1121f", "#e8c36a", "#fff3d6", "#ff4d5e", "#b8892b"];
   let ready = false, blown = false;
 
@@ -91,6 +90,8 @@ const CONFIG = {
     ready = true;
     hint.classList.add("show");
     note.classList.add("show");
+    cat.classList.add("show");                 // the cat arrives
+    setTimeout(() => catBlow(false), 2200);    // and tries to blow the candle
   }, 6200);
 
   /* ----- sounds (made in the browser, no files needed) ----- */
@@ -224,6 +225,31 @@ const CONFIG = {
   }
   soundBtn.addEventListener("click", (e) => { e.stopPropagation(); muted = !muted; applyMute(); });
 
+  /* ----- the cat tries to blow the candle ----- */
+  const catFails = ["Mew... too tiny", "Pfff... still burning", "Mrrp! Not strong enough"];
+  let catBusy = false, catN = 0;
+  function say(t) { bubble.textContent = t; bubble.classList.add("talk"); }
+  function hush() { bubble.classList.remove("talk"); }
+
+  function catBlow(fast) {
+    if (catBusy || done) return;
+    catBusy = true;
+    if (!fast) { cat.classList.add("inhale"); say("Hnnng..."); }
+    setTimeout(() => {
+      cat.classList.remove("inhale");
+      cat.classList.add("blowing");
+      say("Fffffff!");
+      setTimeout(() => { if (!cake.classList.contains("out")) cake.classList.add("windy"); }, 350);
+    }, fast ? 0 : 900);
+    setTimeout(() => {
+      cat.classList.remove("blowing");
+      cake.classList.remove("windy");
+      if (!done) say(catFails[catN++ % catFails.length]);
+    }, fast ? 1500 : 2500);
+    setTimeout(() => { if (!done) hush(); catBusy = false; }, fast ? 3000 : 4000);
+  }
+  const catTimer = setInterval(() => { if (ready && !busy && !done) catBlow(false); }, 9000);
+
   /* ----- blow the candle ----- */
   let blowCount = 0, busy = false, done = false;
 
@@ -237,6 +263,7 @@ const CONFIG = {
     hint.classList.remove("show");
     puff();
     makeSmoke();
+    catBlow(true); // the cat helps
 
     // the funny trick: the candle lights itself again
     if (blowCount <= CONFIG.tricks) {
@@ -254,6 +281,10 @@ const CONFIG = {
 
     // real blow out: party time
     done = true;
+    clearInterval(catTimer);
+    cat.classList.remove("inhale", "blowing");
+    cake.classList.remove("windy");
+    setTimeout(() => { cat.classList.add("happy"); say("Meow! Happy anniversary!"); }, 900);
     burstHearts(26, "♥");
     confetti();
     claps();

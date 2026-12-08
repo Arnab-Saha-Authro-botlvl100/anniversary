@@ -12,6 +12,7 @@
 <body>
   <div id="floaters"></div>
   <button class="sound-btn" id="soundBtn" aria-label="Sound on or off">&#9835;</button>
+
   <main>
     <!-- 1. Cake in the center -->
     <section class="hero">
@@ -32,6 +33,46 @@
           <div class="stick"></div>
           <div class="wick"></div>
           <div class="flame"></div>
+        </div>
+        <div class="cat" id="cat">
+          <div class="cat-bubble" id="catBubble"></div>
+          <div class="air"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <svg viewBox="0 0 100 100" width="100" height="100" aria-hidden="true">
+            <g fill="#fff" opacity=".92">
+              <ellipse cx="50" cy="93" rx="42" ry="7"/><circle cx="24" cy="91" r="8"/>
+              <circle cx="76" cy="91" r="8"/><circle cx="50" cy="87" r="10"/>
+            </g>
+            <ellipse cx="50" cy="80" rx="24" ry="14" fill="#f2994a"/>
+            <ellipse cx="38" cy="88" rx="7" ry="5" fill="#fff3e0"/>
+            <ellipse cx="62" cy="88" rx="7" ry="5" fill="#fff3e0"/>
+            <g class="head">
+              <polygon points="22,40 26,10 46,25" fill="#f2994a"/>
+              <polygon points="78,40 74,10 54,25" fill="#f2994a"/>
+              <polygon points="27,33 29,17 40,26" fill="#ffb3c1"/>
+              <polygon points="73,33 71,17 60,26" fill="#ffb3c1"/>
+              <ellipse cx="50" cy="52" rx="32" ry="27" fill="#f2994a"/>
+              <circle class="cheek" cx="27" cy="62" r="11" fill="#f2994a"/>
+              <circle class="cheek" cx="75" cy="62" r="11" fill="#f2994a"/>
+              <path d="M50 27 v8 M43 29 l2 7 M57 29 l-2 7" stroke="#d9731f" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+              <ellipse cx="59" cy="62" rx="15" ry="10" fill="#fff3e0"/>
+              <g class="eyes-open" fill="#2a1a12">
+                <ellipse cx="40" cy="48" rx="4.5" ry="5.5"/><ellipse cx="66" cy="48" rx="4.5" ry="5.5"/>
+                <circle cx="41.5" cy="46" r="1.6" fill="#fff"/><circle cx="67.5" cy="46" r="1.6" fill="#fff"/>
+              </g>
+              <g class="eyes-squint" fill="none" stroke="#2a1a12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M35 44 l9 4 l-9 4"/><path d="M71 44 l-9 4 l9 4"/>
+              </g>
+              <g class="eyes-happy" fill="none" stroke="#2a1a12" stroke-width="2.8" stroke-linecap="round">
+                <path d="M35 51 q5 -8 10 0"/><path d="M61 51 q5 -8 10 0"/>
+              </g>
+              <path d="M55 56 h9 l-4.5 5z" fill="#ff8fa3"/>
+              <path class="mouth-closed" d="M59.5 61 q-3 5 -7 2 M59.5 61 q3 5 7 2" stroke="#5a2a1a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+              <ellipse class="mouth-o" cx="59.5" cy="65" rx="3.2" ry="3.8" fill="#7a2a2a"/>
+              <g stroke="#fff" stroke-width="1" opacity=".85" stroke-linecap="round">
+                <path d="M70 60 L92 55 M70 64 L92 65"/><path d="M48 61 L25 57 M48 65 L25 67"/>
+              </g>
+            </g>
+          </svg>
         </div>
       </div>
 
